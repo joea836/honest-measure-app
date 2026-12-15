@@ -310,7 +310,7 @@ struct JobScreen: View {
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 3) {
                 if isHero {
-                    FittedMeasure(parts: row.value, sizes: [46, 38, 30], ink: Theme.accentInk)
+                    FittedMeasure(parts: row.value, largest: 46, smallest: 28, ink: Theme.accentInk)
                 } else {
                     MeasureText(parts: row.value, size: 26)
                 }

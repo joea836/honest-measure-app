@@ -115,7 +115,7 @@ final class AppModel {
         return Library(
             tape: [
                 line(4, [.value(.feet(12, inches: 6.5)), .operation(.add), .value(.feet(3, inches: 4.75))], .feet(15, inches: 11.25), "Kitchen wall"),
-                line(21, [.value(.feet(14, inches: 6)), .operation(.multiply), .value(.feet(11, inches: 3))], Quantity(amount: 174 * 135, dimension: 2), "Lounge floor"),
+                line(21, [.value(.feet(14, inches: 6)), .operation(.multiply), .value(.feet(11, inches: 3))], Quantity(amount: 174 * 135, dimension: 2), "Living room floor"),
                 line(58, [.value(.feet(8)), .operation(.divide), .value(.number(5))], .feet(1, inches: 7.2)),
                 line(190, [.value(.feet(20)), .operation(.subtract), .value(.feet(0, inches: 3.5))], .feet(19, inches: 8.5), "Fascia"),
             ],

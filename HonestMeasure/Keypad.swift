@@ -76,9 +76,9 @@ enum PadKey: Hashable {
         case .entry(.inch): return "Inch"
         case .entry(.slash): return "Fraction bar"
         case .entry(.fraction(let top, let bottom)): return LocalizedStringKey(String(top) + "/" + String(bottom))
-        case .entry(.unit(.metres)): return "Metres"
-        case .entry(.unit(.centimetres)): return "Centimetres"
-        case .entry(.unit(.millimetres)): return "Millimetres"
+        case .entry(.unit(.metres)): return "Meters"
+        case .entry(.unit(.centimetres)): return "Centimeters"
+        case .entry(.unit(.millimetres)): return "Millimeters"
         case .entry(.unit(.yards)): return "Yards"
         case .entry(.unit(.feet)): return "Feet"
         case .entry(.unit(.inches)): return "Inch"

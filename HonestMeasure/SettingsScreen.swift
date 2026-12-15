@@ -84,7 +84,7 @@ struct SettingsScreen: View {
                     }
                     LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
                 } footer: {
-                    Text("Your sums and jobs stay on this phone. Nothing is collected.")
+                    Text("Your calculations and jobs stay on this phone. Nothing is collected.")
                 }
                 .listRowBackground(Theme.surface)
             }

@@ -84,17 +84,20 @@ private struct StackedFraction: View {
     }
 }
 
-/// A measure at the biggest of a few sizes that fits the width it is given.
+/// A measure at the biggest of four sizes that fits the width it is given.
 struct FittedMeasure: View {
     let parts: MeasureParts
-    var sizes: [CGFloat]
+    var largest: CGFloat
+    var smallest: CGFloat
     var ink: Color = Theme.text
 
     var body: some View {
+        let step = (largest - smallest) / 3
         ViewThatFits(in: .horizontal) {
-            ForEach(sizes, id: \.self) { size in
-                MeasureText(parts: parts, size: size, ink: ink)
-            }
+            MeasureText(parts: parts, size: largest, ink: ink)
+            MeasureText(parts: parts, size: largest - step, ink: ink)
+            MeasureText(parts: parts, size: largest - step * 2, ink: ink)
+            MeasureText(parts: parts, size: smallest, ink: ink)
         }
     }
 }

@@ -39,7 +39,7 @@ struct TapeScreen: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("This removes every sum. Saved jobs are not touched.")
+                Text("This removes every calculation. Saved jobs are not touched.")
             }
             .alert("Note", isPresented: $asksNote) {
                 TextField("Kitchen wall", text: $noteDraft)
@@ -60,7 +60,7 @@ struct TapeScreen: View {
             Text("Nothing on the tape yet")
                 .font(Theme.display(34))
                 .foregroundStyle(Theme.text)
-            Text("Every sum you finish with = is kept here. Tap one to use its answer again.")
+            Text("Every calculation you finish with = is kept here. Tap one to use its answer again.")
                 .font(Theme.body(17))
                 .foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -137,7 +137,7 @@ struct TapeScreen: View {
                 .foregroundStyle(Theme.muted)
                 .lineLimit(2)
                 .multilineTextAlignment(.trailing)
-            FittedMeasure(parts: prefs.formatter.primary(line.result, system: prefs.system), sizes: [34, 28, 22])
+            FittedMeasure(parts: prefs.formatter.primary(line.result, system: prefs.system), largest: 34, smallest: 20)
         }
         .frame(maxWidth: .infinity, alignment: .trailing)
         .padding(.vertical, 6)

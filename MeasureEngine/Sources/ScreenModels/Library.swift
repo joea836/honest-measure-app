@@ -87,7 +87,7 @@ public enum Wording {
     public static func message(for error: MathError) -> String {
         switch error {
         case .unitsDontMatch: return "A length only adds to a length, and an area to an area."
-        case .notAMeasure: return "That sum does not make a measure."
+        case .notAMeasure: return "That calculation does not make a measurement."
         case .divideByZero: return "Nothing can be divided by zero."
         }
     }

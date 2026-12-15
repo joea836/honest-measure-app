@@ -165,7 +165,7 @@ public struct JobForm: Codable, Equatable, Sendable {
         case .concrete:
             return [JobChoice(id: JobKey.shape, label: "Shape", options: [word(JobKey.slab, "Slab or footing"), word(JobKey.column, "Round column")])]
         case .spacing:
-            return [JobChoice(id: JobKey.mode, label: "Set out by", options: [word(JobKey.gaps, "Equal gaps"), word(JobKey.centres, "On centre")])]
+            return [JobChoice(id: JobKey.mode, label: "Lay out by", options: [word(JobKey.gaps, "Equal gaps"), word(JobKey.centres, "On center")])]
         case .area:
             let sheets = SheetSize.standard(for: system).map { JobChoice.Option(id: $0.id, label: $0.id, isWord: false) }
             return [JobChoice(id: JobKey.sheet, label: "Sheet size", options: sheets)]
@@ -210,7 +210,7 @@ public struct JobForm: Codable, Equatable, Sendable {
             if choice(JobKey.mode, default: JobKey.gaps) == JobKey.centres {
                 return [
                     JobField(id: JobKey.length, label: "Length", hint: "End to end"),
-                    JobField(id: JobKey.spacing, label: "Spacing", hint: "Centre to centre"),
+                    JobField(id: JobKey.spacing, label: "Spacing", hint: "Center to center"),
                 ]
             }
             return [
@@ -222,9 +222,9 @@ public struct JobForm: Codable, Equatable, Sendable {
             return [
                 JobField(id: JobKey.length, label: "Length"),
                 JobField(id: JobKey.width, label: "Width"),
-                JobField(id: JobKey.depth, label: "Depth", hint: "For fill, screed or gravel", isOptional: true),
+                JobField(id: JobKey.depth, label: "Depth", hint: "For fill, gravel or a topping", isOptional: true),
                 JobField(id: JobKey.waste, label: "Extra for waste", kind: .percent, isOptional: true),
-                JobField(id: JobKey.price, label: "Price", hint: imperial ? "For one square foot" : "For one square metre", kind: .money, isOptional: true),
+                JobField(id: JobKey.price, label: "Price", hint: imperial ? "For one square foot" : "For one square meter", kind: .money, isOptional: true),
             ]
         }
     }

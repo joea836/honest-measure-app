@@ -113,16 +113,15 @@ struct CalculatorScreen: View {
 
     @ViewBuilder
     private var answer: some View {
-        let sizes: [CGFloat] = [88, 72, 58, 46, 36]
         switch model.calculator.showing {
         case .nothing:
             MeasureText(parts: MeasureParts(pieces: [.number("0")]), size: 88, ink: Theme.muted)
                 .accessibilityIdentifier("display")
         case .typing(let entry):
-            FittedMeasure(parts: entry.parts(decimalSeparator: prefs.formatter.decimalSeparator), sizes: sizes)
+            FittedMeasure(parts: entry.parts(decimalSeparator: prefs.formatter.decimalSeparator), largest: 88, smallest: 34)
                 .accessibilityIdentifier("display")
         case .value(let quantity):
-            FittedMeasure(parts: prefs.formatter.primary(quantity, system: prefs.system), sizes: sizes)
+            FittedMeasure(parts: prefs.formatter.primary(quantity, system: prefs.system), largest: 88, smallest: 34)
                 .accessibilityIdentifier("display")
         case .error(let problem):
             Text(LocalizedStringKey(Wording.message(for: problem)))

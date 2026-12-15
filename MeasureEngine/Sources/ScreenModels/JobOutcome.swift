@@ -244,7 +244,7 @@ extension JobForm {
                 thicknessTag: tools.dimension(thick, name: "Thickness")
             )
         }
-        let footnote = "Bag counts use the makers' usual yields. Check the bag you buy."
+        let footnote = "Bag counts use the usual yields printed on the bag. Check the bag you buy."
         guard case .success(let concrete) = Concrete.solve(shape, wastePercent: number(JobKey.waste) ?? 0, bags: ConcreteBag.standard(for: tools.system)) else {
             return JobOutcome(
                 rows: [],
@@ -289,7 +289,7 @@ extension JobForm {
                         firstTag: tools.dimension(spacing, name: "Spacing"), firstTagAt: 0.1,
                         lengthTag: tools.dimension(long, name: "Length")
                     ),
-                    prompt: long == nil ? "Type the length to set out." : "Type the spacing, centre to centre."
+                    prompt: long == nil ? "Type the length to lay out." : "Type the spacing, center to center."
                 )
             }
             // Drawn at the width of a stud so the marks read as pieces.
@@ -305,7 +305,7 @@ extension JobForm {
             return JobOutcome(
                 hero: tools.countRow("count", "Pieces", answer.count, advice: "One at each end and one on every mark between."),
                 rows: rows,
-                marksTitle: "Centre of each piece from the start",
+                marksTitle: "Center of each piece from the start",
                 marks: answer.marks.map { tools.formatter.primary(Quantity(amount: $0, dimension: 1), system: tools.system) },
                 diagram: .setOut(
                     length: long, pieces: pieces, hasPosts: false,
@@ -391,7 +391,7 @@ extension JobForm {
             value: MeasureParts(pieces: [.number(String(answer.sheets)), .unit("× " + sheet.id)]),
             advice: "By area, with your waste added. Awkward rooms need more."
         ))
-        rows.append(tools.lengthRow("perimeter", "All the way round", answer.perimeter, advice: "For skirting, trim or edging."))
+        rows.append(tools.lengthRow("perimeter", "All the way round", answer.perimeter, advice: "For baseboard, trim or edging."))
         if let volume = answer.volume {
             rows.append(tools.volumeRow("volume", "Volume to fill", volume))
         }
