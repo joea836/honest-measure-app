@@ -76,6 +76,8 @@ jobs:
           SMALL=$(xcrun simctl list devices available -j | jq -r \
             --arg os "${{ steps.sim.outputs.os }}" '.devices[$os] // [] | map(select(.name | test("iPhone SE|iPhone 16e"))) | .[0].udid // empty')
           if [ -z "$SMALL" ]; then echo "No iPhone SE simulator on this Mac, so the small-phone check was skipped"; exit 0; fi
+          # Two simulators at once starve a shared Mac, so the big phone is switched off first.
+          xcrun simctl shutdown "${{ steps.sim.outputs.udid }}" || true
           xcrun simctl boot "$SMALL"
           xcrun simctl bootstatus "$SMALL" -b
           xcrun simctl status_bar "$SMALL" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3

@@ -14,8 +14,8 @@ struct SettingsScreen: View {
     @State private var showsUpgrade = false
 
     /// The web page that says what the app does with data (nothing leaves the phone).
-    /// Nil until the page is live, so the app never shows a link that goes nowhere.
-    static let privacyPage: URL? = nil
+    /// Nil would hide the link, so the app never shows one that goes nowhere.
+    static let privacyPage: URL? = URL(string: "https://github.com/joea836/honest-measure-app/blob/main/docs/privacy.md")
 
     var body: some View {
         NavigationStack {

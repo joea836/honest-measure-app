@@ -74,6 +74,22 @@ enum Theme {
         measure.replacingOccurrences(of: "′ ", with: "′\u{200A}")
     }
 
+    /// The same for a measure in everyday text, where the feet mark comes with a wide gap after it:
+    /// the space is dropped and the mark pulled in, so 12′ 6 1/2″ reads as one size.
+    static func tightText(_ measure: String, size: CGFloat) -> AttributedString {
+        let parts = measure.replacingOccurrences(of: "′ ", with: "′").components(separatedBy: "′")
+        var text = AttributedString()
+        for (index, part) in parts.enumerated() {
+            text.append(AttributedString(part))
+            if index < parts.count - 1 {
+                var mark = AttributedString("′")
+                mark.swiftUI.kern = -size * 0.12
+                text.append(mark)
+            }
+        }
+        return text
+    }
+
     /// Everyday text. Grows with the phone's text size setting.
     static func body(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
         guard hasBarlow else {

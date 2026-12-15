@@ -131,7 +131,7 @@ struct TapeScreen: View {
                         .foregroundStyle(Theme.text)
                         .lineLimit(1)
                 }
-                Text(verbatim: Theme.tight(sum))
+                Text(Theme.tightText(sum, size: 15))
                     .font(Theme.body(15))
                     .foregroundStyle(Theme.muted)
                     .lineLimit(2)

@@ -23,7 +23,7 @@ struct MeasureText: View {
                     Text(verbatim: text)
                         .font(Theme.display(size))
                         .foregroundStyle(ink)
-                        .padding(.leading, index > 0 ? size * 0.11 : 0)
+                        .padding(.leading, index > 0 ? size * 0.02 : 0)
                 case .fraction(let top, let bottom):
                     StackedFraction(top: top, bottom: bottom, size: size, ink: ink)
                         .padding(.leading, index > 0 ? size * 0.1 : 0)

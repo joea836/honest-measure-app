@@ -72,7 +72,7 @@ struct CalculatorScreen: View {
     private func display(answerSize: CGFloat) -> some View {
         VStack(alignment: .trailing, spacing: 4) {
             Spacer(minLength: 0)
-            Text(verbatim: Theme.tight(sumLine))
+            Text(Theme.tightText(sumLine, size: 18))
                 .font(Theme.body(18))
                 .foregroundStyle(Theme.muted)
                 .lineLimit(1)
@@ -153,7 +153,7 @@ struct CalculatorScreen: View {
         case .typing, .value:
             if let shown, shown.dimension > 0 {
                 let others = prefs.formatter.alternates(shown, system: prefs.system).map(\.plain).joined(separator: "   ·   ")
-                Text(verbatim: Theme.tight(others))
+                Text(Theme.tightText(others, size: 16))
                     .font(Theme.body(16, .medium))
                     .foregroundStyle(Theme.muted)
                     .lineLimit(1)

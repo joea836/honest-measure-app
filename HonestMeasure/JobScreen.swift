@@ -332,7 +332,7 @@ struct JobScreen: View {
                     MeasureText(parts: row.value, size: 26)
                 }
                 if let alternates = row.alternates, !alternates.isEmpty {
-                    Text(verbatim: Theme.tight(alternates))
+                    Text(Theme.tightText(alternates, size: 13))
                         .accessibilityLabel(Text(verbatim: alternates))
                         .font(Theme.body(13))
                         .foregroundStyle(Theme.muted)

@@ -19,6 +19,7 @@ final class LookTests: AppTestCase {
         XCTAssertTrue(sees(app, "15′ 10 3/8″"))
         snap("31-daylight-calculator")
         openTab(app, "Jobs")
+        XCTAssertTrue(sees(app, "Back door steps"))
         snap("32-daylight-jobs")
         tap(app, "Back door steps")
         XCTAssertTrue(reads(app, "answer-risers", "15"))
