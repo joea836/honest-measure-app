@@ -70,6 +70,7 @@ jobs:
 
       - name: Run the main screens again on the smallest iPhone
         # A second simulator can take minutes to start on a shared Mac. If it runs out of time the build still counts.
+        if: ${{ !cancelled() }}
         timeout-minutes: 18
         continue-on-error: true
         run: |

@@ -122,6 +122,8 @@ final class AppModel {
             jobs: [
                 SavedJob(name: "Back door steps", date: now.addingTimeInterval(-3600), form: .sample(.stairs, system: .imperial)),
                 SavedJob(name: "Deck rail, long side", date: now.addingTimeInterval(-86_400), form: .sample(.spacing, system: .imperial)),
+                SavedJob(name: "Garage slab", date: now.addingTimeInterval(-172_800), form: .sample(.concrete, system: .imperial)),
+                SavedJob(name: "Shed roof", date: now.addingTimeInterval(-259_200), form: .sample(.rightAngle, system: .imperial)),
             ]
         )
     }

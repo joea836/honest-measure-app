@@ -263,7 +263,7 @@ BRITISH = {
 # Text in the code that is never shown as words to translate.
 NOT_WORDS = {
     "C", "M", "CM", "MM", "FT", "IN", "YD", "M · MM", "FT · IN", "USD", "Fonts", "Name",
-    "Living room floor", "Fascia", "Back door steps", "Deck rail, long side",
+    "Living room floor", "Fascia", "Back door steps", "Deck rail, long side", "Garage slab", "Shed roof",
     # Joined to a bag size in the code ("80 lb" + " bags"); the whole label has its own row above.
     " bags",
 }
