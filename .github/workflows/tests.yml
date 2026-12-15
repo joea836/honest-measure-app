@@ -1,0 +1,23 @@
+name: Tests
+
+# The measuring maths and screen logic are plain Swift, so they are tested on Linux (cheap and fast).
+# Anything that needs a Mac (the iPhone app itself) is in app.yml.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  maths:
+    name: Maths and screen logic (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the tests
+        run: swift test
+        working-directory: MeasureEngine

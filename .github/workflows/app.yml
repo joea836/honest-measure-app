@@ -1,0 +1,120 @@
+name: App
+
+# Builds the real iPhone app on a Mac, runs it on an iPhone simulator and saves screenshots.
+# Mac minutes are limited, so this only runs when something the app is built from has changed.
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths:
+      - 'HonestMeasure/**'
+      - 'HonestMeasureUITests/**'
+      - 'HonestMeasure.xcodeproj/**'
+      - 'Config/**'
+      - 'MeasureEngine/Package.swift'
+      - 'MeasureEngine/Sources/**'
+      - '.github/workflows/app.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  iphone:
+    name: iPhone app (Mac)
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Apple's current Xcode (26 or later)
+        run: |
+          # Apple has refused uploads built with anything older than Xcode 26 since 28 April 2026.
+          ls -d /Applications/Xcode*.app
+          XC=$(ls -d /Applications/Xcode_2[6-9]*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$XC" ]; then echo "No Xcode 26 on this Mac"; exit 1; fi
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
+
+      - name: Start an iPhone simulator
+        id: sim
+        run: |
+          # The newest iOS on this Mac, on an iPhone 17 (or 16 if there is no 17).
+          OS=$(xcrun simctl list runtimes available -j | jq -r '[.runtimes[] | select(.platform=="iOS")] | sort_by(.version | split(".") | map(tonumber)) | last | .identifier')
+          echo "iOS runtime: $OS"
+          pick() {
+            xcrun simctl list devices available -j | jq -r --arg os "$OS" --arg name "$1" \
+              '.devices[$os] // [] | map(select(.name == $name)) | .[0].udid // empty'
+          }
+          UDID=$(pick "iPhone 17"); if [ -z "$UDID" ]; then UDID=$(pick "iPhone 16"); fi
+          if [ -z "$UDID" ]; then echo "No iPhone 17 or 16 simulator found"; xcrun simctl list devices available; exit 1; fi
+          echo "os=$OS" >> "$GITHUB_OUTPUT"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+
+      - name: Build the app and run it through its paces
+        run: |
+          mkdir -p "$RUNNER_TEMP/shots"
+          set -o pipefail
+          TEST_RUNNER_SHOTS_DIR="$RUNNER_TEMP/shots" xcodebuild test \
+            -project HonestMeasure.xcodeproj \
+            -scheme HonestMeasure \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath "$RUNNER_TEMP/result.xcresult" \
+            2>&1 | tee "$RUNNER_TEMP/xcodebuild.log" | xcbeautify --renderer github-actions
+
+      - name: Run the main screens again on the smallest iPhone
+        run: |
+          SMALL=$(xcrun simctl list devices available -j | jq -r \
+            --arg os "${{ steps.sim.outputs.os }}" '.devices[$os] // [] | map(select(.name | test("iPhone SE|iPhone 16e"))) | .[0].udid // empty')
+          if [ -z "$SMALL" ]; then echo "No iPhone SE simulator on this Mac, so the small-phone check was skipped"; exit 0; fi
+          xcrun simctl boot "$SMALL"
+          xcrun simctl bootstatus "$SMALL" -b
+          xcrun simctl status_bar "$SMALL" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          set -o pipefail
+          TEST_RUNNER_SHOTS_DIR="$RUNNER_TEMP/shots" TEST_RUNNER_SHOTS_PREFIX="small-" xcodebuild test-without-building \
+            -project HonestMeasure.xcodeproj \
+            -scheme HonestMeasure \
+            -destination "id=$SMALL" \
+            -only-testing:HonestMeasureUITests/CalculatorTests/testAddingFeetAndInches \
+            -only-testing:HonestMeasureUITests/JobTests/testRafterFromRunAndPitch \
+            -only-testing:HonestMeasureUITests/JobTests/testStairsWithOwnSizes \
+            -only-testing:HonestMeasureUITests/LookTests/testDaylightScreens \
+            -resultBundlePath "$RUNNER_TEMP/small.xcresult" \
+            2>&1 | tee -a "$RUNNER_TEMP/xcodebuild.log" | xcbeautify --renderer github-actions
+
+      - name: Show compile errors in full
+        if: failure()
+        run: |
+          grep -n -E "error:|\*\* TEST|\*\* BUILD|Testing failed|XCTAssert|failed -" "$RUNNER_TEMP/xcodebuild.log" | head -200 || true
+
+      - name: Save the screenshots to a ci-screenshots branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/shots" 2>/dev/null || exit 0
+          if ! ls *.png >/dev/null 2>&1 && [ -d "$RUNNER_TEMP/result.xcresult" ]; then
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/result.xcresult" --output-path "$RUNNER_TEMP/attachments" || true
+            cp "$RUNNER_TEMP"/attachments/*.png . 2>/dev/null || true
+            cp "$RUNNER_TEMP"/attachments/manifest.json . 2>/dev/null || true
+          fi
+          if ! ls *.png >/dev/null 2>&1; then echo "No screenshots were taken"; exit 0; fi
+          for f in *.png; do
+            sips -s format jpeg -s formatOptions 85 "$f" --out "${f%.png}.jpg" >/dev/null
+            rm "$f"
+          done
+          echo "Screenshots from commit $GITHUB_SHA (run $GITHUB_RUN_ID)" > README.txt
+          # One screenshots branch per code branch, so two builds at once cannot overwrite each other.
+          SHOTS_BRANCH="ci-screenshots-$(echo "$GITHUB_REF_NAME" | tr '/' '-')"
+          git init -q -b "$SHOTS_BRANCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Screenshots from $GITHUB_SHA"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$SHOTS_BRANCH"

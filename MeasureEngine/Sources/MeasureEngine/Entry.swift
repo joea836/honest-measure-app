@@ -1,7 +1,7 @@
 import Foundation
 
 /// One press on the number side of the keypad.
-public enum EntryKey: Equatable, Sendable, Codable {
+public enum EntryKey: Hashable, Sendable, Codable {
     case digit(Int)
     case point
     /// Marks the number just typed as feet.
