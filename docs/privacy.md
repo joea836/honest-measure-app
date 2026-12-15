@@ -1,8 +1,8 @@
-# Honest Measure privacy policy
+# Honest Construction Calculator privacy policy
 
 Last updated: 15 December 2026
 
-Honest Measure does not collect, store or share any personal information.
+Honest Construction Calculator does not collect, store or share any personal information.
 
 - **Your calculations and jobs stay on your phone.** The tape of past calculations and any jobs you save are kept
   in the app's own storage on your device. They are not sent to us or to anyone else.

@@ -1,6 +1,6 @@
-# Honest Measure: feet, inch and fraction calculator for iPhone
+# Honest Construction Calculator: feet, inch and fraction calculator for iPhone
 
-A construction calculator for builders and carpenters. It adds, subtracts, multiplies and divides
+Honest Construction Calculator is an iPhone app for builders and carpenters. It adds, subtracts, multiplies and divides
 feet, inches and fractions (and metric), and has guided jobs for rafters, stairs, concrete,
 spacing marks and area. One payment unlocks everything; there is no subscription and no account.
 

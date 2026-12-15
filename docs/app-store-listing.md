@@ -5,11 +5,15 @@ company's product.
 
 ## Name (30 max)
 
-Honest Measure: Feet Inch Calc
+Honest Construction Calculator
+
+Under the icon on the phone the app is called "Honest Calc".
 
 ## Subtitle (30 max)
 
-Pay once. Fractions made easy.
+Feet & Inches, Fractions, Tape
+
+No pricing words here: Apple's rule 2.3.7 keeps prices and pricing terms out of names and subtitles.
 
 ## Promotional text (170 max)
 
@@ -17,11 +21,13 @@ A feet, inch and fraction calculator built for site work. Big keys, one-tap frac
 
 ## Keywords (100 max, comma separated, no spaces)
 
-construction,calculator,tape,carpenter,contractor,stairs,rafter,concrete,baluster,framing,deck,stud
+measure,carpenter,contractor,stairs,rafter,concrete,baluster,framing,deck,stud,builder,roof,calc,diy
+
+Words already in the name or subtitle are left out on purpose: repeating them adds nothing.
 
 ## Description
 
-Honest Measure is a construction calculator that works the way you measure: in feet, inches and fractions. Type 12 FEET 6 INCH 3/8, add, subtract, multiply or divide, and read the answer the way it reads on your tape.
+Honest Construction Calculator is a feet, inch and fraction calculator for builders, carpenters and anyone who works from a tape measure. Type 12 FEET 6 INCH 3/8, add, subtract, multiply or divide, and read the answer the way it reads on your tape.
 
 It is free to use as a calculator. One payment unlocks the rest for good. There is no subscription, no account and no ads.
 
@@ -50,7 +56,7 @@ UNLOCK ONCE FOR
 HONEST ABOUT WHAT IT IS
 Your calculations and jobs stay on your phone. Nothing is collected. It works with no signal.
 
-Stair and baluster rules differ from place to place. Honest Measure does the arithmetic; always check your local building rules before you cut.
+Stair and baluster rules differ from place to place. Honest Construction Calculator does the arithmetic; always check your local building rules before you cut.
 
 ## Privacy policy URL
 
@@ -81,7 +87,7 @@ Data collection: none ("Data Not Collected").
 
 - Type: non-consumable
 - Product id: `uk.co.strawberryworks.honestmeasure.pro`
-- Reference name: Honest Measure Pro
+- Reference name: Honest Construction Calculator Pro
 - Display name: Unlock every job
 - Description: Stairs, concrete, spacing and area jobs, saving and sharing. One payment.
 - Price: $24.99 (US), Apple's matching price elsewhere
