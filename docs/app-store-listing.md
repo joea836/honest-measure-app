@@ -17,7 +17,7 @@ A feet, inch and fraction calculator built for site work. Big keys, one-tap frac
 
 ## Keywords (100 max, comma separated, no spaces)
 
-construction,calculator,fraction,tape,carpenter,stairs,rafter,concrete,baluster,framing,builder,roof
+construction,calculator,tape,carpenter,contractor,stairs,rafter,concrete,baluster,framing,deck,stud
 
 ## Description
 
@@ -51,6 +51,15 @@ HONEST ABOUT WHAT IT IS
 Your calculations and jobs stay on your phone. Nothing is collected. It works with no signal.
 
 Stair and baluster rules differ from place to place. Honest Measure does the arithmetic; always check your local building rules before you cut.
+
+## Privacy policy URL
+
+https://github.com/joea836/honest-measure-app/blob/main/docs/privacy.md
+
+## Screenshots
+
+Built by `python3 scripts/make_store_shots.py <screenshots folder> <output folder>` from the App
+workflow's screenshots (branch `ci-screenshots-main`). 1320 x 2868, Apple's largest iPhone size.
 
 ## What's new (version 1.0)
 
