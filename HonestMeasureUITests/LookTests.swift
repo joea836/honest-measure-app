@@ -20,7 +20,7 @@ final class LookTests: AppTestCase {
         snap("31-daylight-calculator")
         openTab(app, "Jobs")
         snap("32-daylight-jobs")
-        app.staticTexts["Back door steps"].tap()
+        tap(app, "Back door steps")
         XCTAssertTrue(reads(app, "answer-risers", "15"))
         snap("33-daylight-stairs")
     }

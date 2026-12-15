@@ -81,7 +81,7 @@ final class JobTests: AppTestCase {
         openTab(app, "Jobs")
         // The saved spacing job opens with its sizes in place.
         XCTAssertTrue(sees(app, "Deck rail, long side"))
-        app.staticTexts["Deck rail, long side"].tap()
+        tap(app, "Deck rail, long side")
         XCTAssertTrue(reads(app, "answer-count", "14"))
         XCTAssertTrue(reads(app, "answer-gap", "3 11/16″"))
         snap("18-spacing")

@@ -44,6 +44,15 @@ class AppTestCase: XCTestCase {
         return app.descendants(matching: .any).matching(match).firstMatch.waitForExistence(timeout: timeout)
     }
 
+    /// Taps whatever on screen reads `text`, such as a row in a list.
+    @MainActor
+    func tap(_ app: XCUIApplication, _ text: String) {
+        let match = NSPredicate(format: "label CONTAINS %@", text)
+        let target = app.descendants(matching: .any).matching(match).firstMatch
+        XCTAssertTrue(target.waitForExistence(timeout: 10), "\(text) should be on screen")
+        target.tap()
+    }
+
     /// Waits for anything on screen with this identifier whose text contains `text`.
     @MainActor
     func reads(_ app: XCUIApplication, _ identifier: String, _ text: String, timeout: TimeInterval = 10) -> Bool {
