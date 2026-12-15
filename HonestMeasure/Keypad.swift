@@ -118,7 +118,7 @@ struct Keypad: View {
                             KeyFace(key: key, height: keyHeight)
                                 .opacity(off ? 0.32 : 1)
                         }
-                        .buttonStyle(PressStyle())
+                        .buttonStyle(KeyPressStyle())
                         .gridCellColumns(key == .next ? 2 : 1)
                         .accessibilityIdentifier(key.identifier)
                         .accessibilityLabel(Text(key.spoken))
@@ -190,7 +190,8 @@ private struct KeyFace: View {
         case .percent:
             Text(verbatim: "%").font(Theme.display(28)).foregroundStyle(ink)
         case .swapUnits(let toMetric):
-            Text(verbatim: toMetric ? "M · MM" : "FT · IN").font(Theme.label(16)).tracking(0.5).foregroundStyle(ink)
+            Text(toMetric ? LocalizedStringKey("METRIC") : LocalizedStringKey("FT · IN"))
+                .font(Theme.label(16)).tracking(0.5).foregroundStyle(ink)
         case .next:
             word("NEXT")
         case .hide:
@@ -245,9 +246,12 @@ struct FractionStrip: View {
     ]
 
     var body: some View {
+        let all = choices
+        // Up to seven fit across. More than that and the strip scrolls, with half a key showing to say so.
+        let fits = all.count <= 7
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
-                ForEach(choices, id: \.self) { choice in
+                ForEach(all, id: \.self) { choice in
                     let key = PadKey.entry(.fraction(choice.top, choice.bottom))
                     Button {
                         press(key)
@@ -256,17 +260,20 @@ struct FractionStrip: View {
                             parts: MeasureParts(pieces: [.fraction(String(choice.top), String(choice.bottom))]),
                             size: 34
                         )
-                        .frame(width: 44, height: 46)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 46)
                         .background(Theme.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         .contentShape(Rectangle())
                         .opacity(isOff(key) ? 0.32 : 1)
                     }
-                    .buttonStyle(PressStyle())
+                    .buttonStyle(KeyPressStyle())
+                    .containerRelativeFrame(.horizontal, count: fits ? max(all.count, 4) : 15, span: fits ? 1 : 2, spacing: 6)
                     .accessibilityIdentifier(key.identifier)
                     .accessibilityLabel(Text(verbatim: "\(choice.top)/\(choice.bottom)"))
                 }
             }
         }
+        .scrollDisabled(fits)
         .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
     }
 }

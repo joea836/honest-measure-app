@@ -68,6 +68,12 @@ enum Theme {
         return .system(size: size, weight: .semibold).width(.condensed)
     }
 
+    /// A measure on one line reads tighter when the inches sit close to the feet mark: 12′ 6 1/2″.
+    /// Only for showing. Copying, VoiceOver and tests keep the plain spacing.
+    static func tight(_ measure: String) -> String {
+        measure.replacingOccurrences(of: "′ ", with: "′\u{200A}")
+    }
+
     /// Everyday text. Grows with the phone's text size setting.
     static func body(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
         guard hasBarlow else {
@@ -91,6 +97,19 @@ struct PressStyle: ButtonStyle {
         configuration.label
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: configuration.isPressed)
+    }
+}
+
+/// Keypad keys light up the instant they are touched and let go quickly.
+/// They are pressed hundreds of times a day, so nothing about them waits for an animation.
+struct KeyPressStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .overlay {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(Theme.text.opacity(configuration.isPressed ? 0.14 : 0))
+            }
+            .animation(configuration.isPressed ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
 
@@ -189,11 +208,7 @@ struct UndoBar: View {
         .padding(.trailing, 4)
         .padding(.vertical, 4)
         .frame(minHeight: 52)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(Theme.track, lineWidth: 1)
-        }
+        .background(Theme.track, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .shadow(color: Theme.shadow, radius: 14, y: 6)
     }
 }

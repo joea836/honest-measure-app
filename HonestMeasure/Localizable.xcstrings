@@ -1,6 +1,86 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "20 kg bags": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sacos de 20 kg"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sacs de 20 kg"
+          }
+        }
+      }
+    },
+    "25 kg bags": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sacos de 25 kg"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sacs de 25 kg"
+          }
+        }
+      }
+    },
+    "40 lb bags": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sacos de 40 lb"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sacs de 40 lb"
+          }
+        }
+      }
+    },
+    "60 lb bags": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sacos de 60 lb"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sacs de 60 lb"
+          }
+        }
+      }
+    },
+    "80 lb bags": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sacos de 80 lb"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sacs de 80 lb"
+          }
+        }
+      }
+    },
     "A baluster or picket": {
       "localizations": {
         "es": {
@@ -189,22 +269,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le nombre de sacs suit le rendement habituel. Vérifiez le sac que vous achetez."
-          }
-        }
-      }
-    },
-    "Bags": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sacos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sacs"
           }
         }
       }
@@ -1227,6 +1291,22 @@
         }
       }
     },
+    "KEEP IT FOR GOOD.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ES TUYA PARA SIEMPRE."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GARDEZ-LA POUR DE BON."
+          }
+        }
+      }
+    },
     "Keep the screen awake": {
       "localizations": {
         "es": {
@@ -1373,6 +1453,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apparence"
+          }
+        }
+      }
+    },
+    "METRIC": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MÉTRICO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MÉTRIQUE"
           }
         }
       }
@@ -1779,18 +1875,18 @@
         }
       }
     },
-    "PAY ONCE.\nKEEP IT FOR GOOD.": {
+    "PAY ONCE.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "PAGA UNA VEZ.\nES TUYA PARA SIEMPRE."
+            "value": "PAGA UNA VEZ."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "PAYEZ UNE FOIS.\nGARDEZ-LA POUR DE BON."
+            "value": "PAYEZ UNE FOIS."
           }
         }
       }

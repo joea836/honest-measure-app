@@ -20,11 +20,15 @@ struct CalculatorScreen: View {
 
     var body: some View {
         GeometryReader { space in
-            let stripHeight: CGFloat = usesMetricKeys ? 0 : 54
-            let keyHeight = min(68, max(44, (space.size.height - 188 - stripHeight - 50) / 6))
+            // Everything that is not a key or the display: the header, the fraction strip and the gaps.
+            let fixed: CGFloat = 50 + 12 + (usesMetricKeys ? 0 : 54) + 40 + 10
+            // Short phones get a slightly smaller answer so all six rows of keys stay on screen.
+            let answerSize: CGFloat = space.size.height < 700 ? 72 : 88
+            let displayFloor = answerSize * 1.2 + 62
+            let keyHeight = min(68, max(44, ((space.size.height - fixed - displayFloor) / 6).rounded(.down)))
             VStack(spacing: 0) {
                 header
-                display
+                display(answerSize: answerSize)
                     .frame(maxHeight: .infinity)
                     .padding(.bottom, 12)
                 if !usesMetricKeys {
@@ -65,17 +69,18 @@ struct CalculatorScreen: View {
 
     // MARK: Display
 
-    private var display: some View {
+    private func display(answerSize: CGFloat) -> some View {
         VStack(alignment: .trailing, spacing: 4) {
             Spacer(minLength: 0)
-            Text(verbatim: sumLine)
+            Text(verbatim: Theme.tight(sumLine))
                 .font(Theme.body(18))
                 .foregroundStyle(Theme.muted)
                 .lineLimit(1)
                 .truncationMode(.head)
                 .frame(minHeight: 24)
+                .accessibilityLabel(Text(verbatim: sumLine))
                 .accessibilityIdentifier("sumLine")
-            answer
+            answer(size: answerSize)
             footer
                 .frame(minHeight: 22, alignment: .top)
         }
@@ -112,16 +117,16 @@ struct CalculatorScreen: View {
     }
 
     @ViewBuilder
-    private var answer: some View {
+    private func answer(size: CGFloat) -> some View {
         switch model.calculator.showing {
         case .nothing:
-            MeasureText(parts: MeasureParts(pieces: [.number("0")]), size: 88, ink: Theme.muted)
+            MeasureText(parts: MeasureParts(pieces: [.number("0")]), size: size, ink: Theme.muted)
                 .accessibilityIdentifier("display")
         case .typing(let entry):
-            FittedMeasure(parts: entry.parts(decimalSeparator: prefs.formatter.decimalSeparator), largest: 88, smallest: 34)
+            FittedMeasure(parts: entry.parts(decimalSeparator: prefs.formatter.decimalSeparator), largest: size, smallest: 34)
                 .accessibilityIdentifier("display")
         case .value(let quantity):
-            FittedMeasure(parts: prefs.formatter.primary(quantity, system: prefs.system), largest: 88, smallest: 34)
+            FittedMeasure(parts: prefs.formatter.primary(quantity, system: prefs.system), largest: size, smallest: 34)
                 .accessibilityIdentifier("display")
         case .error(let problem):
             Text(LocalizedStringKey(Wording.message(for: problem)))
@@ -147,11 +152,13 @@ struct CalculatorScreen: View {
                 .foregroundStyle(Theme.muted)
         case .typing, .value:
             if let shown, shown.dimension > 0 {
-                Text(verbatim: prefs.formatter.alternates(shown, system: prefs.system).map(\.plain).joined(separator: "   ·   "))
+                let others = prefs.formatter.alternates(shown, system: prefs.system).map(\.plain).joined(separator: "   ·   ")
+                Text(verbatim: Theme.tight(others))
                     .font(Theme.body(16, .medium))
                     .foregroundStyle(Theme.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
+                    .accessibilityLabel(Text(verbatim: others))
                     .accessibilityIdentifier("alternates")
             } else {
                 Text(verbatim: " ").font(Theme.body(16))

@@ -23,10 +23,10 @@ struct MeasureText: View {
                     Text(verbatim: text)
                         .font(Theme.display(size))
                         .foregroundStyle(ink)
-                        .padding(.leading, index > 0 ? size * 0.2 : 0)
+                        .padding(.leading, index > 0 ? size * 0.11 : 0)
                 case .fraction(let top, let bottom):
                     StackedFraction(top: top, bottom: bottom, size: size, ink: ink)
-                        .padding(.leading, index > 0 ? size * 0.14 : 0)
+                        .padding(.leading, index > 0 ? size * 0.1 : 0)
                 case .unit(let mark):
                     if Self.hugs(mark) {
                         Text(verbatim: mark)

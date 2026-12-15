@@ -68,6 +68,7 @@ ROWS = [
     ("Sample sizes until unlocked", "Medidas de ejemplo hasta desbloquear", "Mesures d'exemple jusqu'au déverrouillage"),
     ("These are sample sizes. Unlock the app to type your own.", "Estas son medidas de ejemplo. Desbloquea la app para escribir las tuyas.", "Ce sont des mesures d'exemple. Déverrouillez l'app pour taper les vôtres."),
     ("Unlock", "Desbloquear", "Déverrouiller"),
+    ("METRIC", "MÉTRICO", "MÉTRIQUE"),
     ("Optional", "Opcional", "Facultatif"),
     ("Tap to type", "Toca para escribir", "Touchez pour taper"),
     ("Use in calculator", "Usar en la calculadora", "Utiliser dans la calculatrice"),
@@ -170,7 +171,11 @@ ROWS = [
     ("Stair rules differ from place to place. Check yours before you cut.", "Las reglas para escaleras cambian según el lugar. Revisa las tuyas antes de cortar.", "Les règles d'escalier varient d'un endroit à l'autre. Vérifiez les vôtres avant de couper."),
     ("Concrete to order", "Concreto a pedir", "Béton à commander"),
     ("Before waste", "Sin desperdicio", "Avant les pertes"),
-    ("Bags", "Sacos", "Sacs"),
+    ("80 lb bags", "Sacos de 80 lb", "Sacs de 80 lb"),
+    ("60 lb bags", "Sacos de 60 lb", "Sacs de 60 lb"),
+    ("40 lb bags", "Sacos de 40 lb", "Sacs de 40 lb"),
+    ("25 kg bags", "Sacos de 25 kg", "Sacs de 25 kg"),
+    ("20 kg bags", "Sacos de 20 kg", "Sacs de 20 kg"),
     ("Bag counts use the usual yields printed on the bag. Check the bag you buy.", "Los sacos se calculan con el rendimiento habitual. Revisa el saco que compres.", "Le nombre de sacs suit le rendement habituel. Vérifiez le sac que vous achetez."),
     ("Pieces", "Piezas", "Pièces"),
     ("One at each end and one on every mark between.", "Una en cada extremo y una en cada marca intermedia.", "Une à chaque bout et une sur chaque marque entre les deux."),
@@ -216,7 +221,8 @@ ROWS = [
     ("Your calculations and jobs stay on this phone. Nothing is collected.", "Tus cálculos y trabajos se quedan en este teléfono. No se recopila nada.", "Vos calculs et vos travaux restent sur ce téléphone. Rien n'est collecté."),
     ("Done", "Listo", "OK"),
     # Unlock screen and purchases
-    ("PAY ONCE.\nKEEP IT FOR GOOD.", "PAGA UNA VEZ.\nES TUYA PARA SIEMPRE.", "PAYEZ UNE FOIS.\nGARDEZ-LA POUR DE BON."),
+    ("PAY ONCE.", "PAGA UNA VEZ.", "PAYEZ UNE FOIS."),
+    ("KEEP IT FOR GOOD.", "ES TUYA PARA SIEMPRE.", "GARDEZ-LA POUR DE BON."),
     ("No subscription. No account. Works with no signal.", "Sin suscripción. Sin cuenta. Funciona sin señal.", "Sans abonnement. Sans compte. Fonctionne sans réseau."),
     ("Stairs, concrete, spacing marks and area jobs with your own sizes", "Escaleras, concreto, marcas de separación y áreas con tus propias medidas", "Escaliers, béton, marques d'espacement et surfaces avec vos propres mesures"),
     ("Save any job and open it again on site", "Guarda cualquier trabajo y ábrelo otra vez en la obra", "Enregistrez un travail et rouvrez-le sur le chantier"),
@@ -258,6 +264,8 @@ BRITISH = {
 NOT_WORDS = {
     "C", "M", "CM", "MM", "FT", "IN", "YD", "M · MM", "FT · IN", "USD", "Fonts", "Name",
     "Living room floor", "Fascia", "Back door steps", "Deck rail, long side",
+    # Joined to a bag size in the code ("80 lb" + " bags"); the whole label has its own row above.
+    " bags",
 }
 
 

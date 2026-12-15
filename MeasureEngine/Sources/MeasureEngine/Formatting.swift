@@ -163,10 +163,14 @@ public struct MeasureFormatter: Sendable, Equatable {
     }
 
     /// The same quantity in the other useful units, so nobody needs a convert key.
+    /// Never repeats the headline, and a size under a foot is not shown as a sliver of a foot.
     public func alternates(_ quantity: Quantity, system: UnitSystem) -> [MeasureParts] {
         let styles: [DisplayStyle]
         switch (quantity.dimension, system) {
-        case (1, .imperial): styles = [.inches, .decimalFeet, .millimetres, .metres]
+        case (1, .imperial):
+            styles = abs(quantity.amount) < 12
+                ? [.inches, .decimalInches, .millimetres, .metres]
+                : [.inches, .decimalFeet, .millimetres, .metres]
         case (1, .metric): styles = [.metres, .feetInches, .decimalInches]
         case (2, .imperial): styles = [.yards, .inches, .metres]
         case (2, .metric): styles = [.feetInches, .yards]
@@ -174,7 +178,8 @@ public struct MeasureFormatter: Sendable, Equatable {
         case (3, .metric): styles = [.centimetres, .feetInches, .yards]
         default: styles = []
         }
-        return styles.map { parts(quantity, style: $0) }
+        let headline = primary(quantity, system: system)
+        return styles.map { parts(quantity, style: $0) }.filter { $0 != headline }
     }
 
     /// An angle in degrees to one decimal: 33.7°

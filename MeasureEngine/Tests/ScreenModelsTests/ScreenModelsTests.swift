@@ -69,7 +69,8 @@ final class JobTests: XCTestCase {
         // 12 × 10 ft × 4 in = 40 cu ft, plus 10% = 44 cu ft = 1.63 cu yd.
         XCTAssertEqual(outcome.hero?.value.plain, "1.63 cu yd")
         XCTAssertEqual(outcome.rows.first { $0.id == "net" }?.value.plain, "1.48 cu yd")
-        XCTAssertEqual(outcome.rows.first { $0.id == "bag-80 lb" }?.value.plain, "74 × 80 lb")
+        XCTAssertEqual(outcome.rows.first { $0.id == "bag-80 lb" }?.value.plain, "74")
+        XCTAssertEqual(outcome.rows.first { $0.id == "bag-80 lb" }?.label, "80 lb bags")
     }
 
     func testConcreteColumnUsesItsOwnFields() {

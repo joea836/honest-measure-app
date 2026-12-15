@@ -85,6 +85,8 @@ struct TapeScreen: View {
                     row(line)
                 }
                 .buttonStyle(.plain)
+                // Every dividing line runs the full width, with or without a note.
+                .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
                 .listRowBackground(Theme.surface)
                 .swipeActions(edge: .trailing) {
                     Button(role: .destructive) {
@@ -118,29 +120,32 @@ struct TapeScreen: View {
         .scrollContentBackground(.hidden)
     }
 
+    /// What it was on the left, the answer on the right, the way a paper tape reads.
     private func row(_ line: TapeLine) -> some View {
-        VStack(alignment: .trailing, spacing: 2) {
-            HStack(alignment: .firstTextBaseline) {
+        let sum = Wording.sum(line.items, system: prefs.system, formatter: prefs.formatter) + " ="
+        return HStack(alignment: .center, spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
                 if !line.note.isEmpty {
                     Text(verbatim: line.note)
-                        .font(Theme.body(15, .semibold))
-                        .foregroundStyle(Theme.accentInk)
+                        .font(Theme.body(17, .semibold))
+                        .foregroundStyle(Theme.text)
                         .lineLimit(1)
                 }
-                Spacer(minLength: 8)
+                Text(verbatim: Theme.tight(sum))
+                    .font(Theme.body(15))
+                    .foregroundStyle(Theme.muted)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                    .accessibilityLabel(Text(verbatim: sum))
                 Text(line.date, format: .relative(presentation: .named))
                     .font(Theme.body(13))
                     .foregroundStyle(Theme.muted)
             }
-            Text(verbatim: Wording.sum(line.items, system: prefs.system, formatter: prefs.formatter) + " =")
-                .font(Theme.body(15))
-                .foregroundStyle(Theme.muted)
-                .lineLimit(2)
-                .multilineTextAlignment(.trailing)
-            FittedMeasure(parts: prefs.formatter.primary(line.result, system: prefs.system), largest: 34, smallest: 20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            FittedMeasure(parts: prefs.formatter.primary(line.result, system: prefs.system), largest: 32, smallest: 20)
+                .layoutPriority(1)
         }
-        .frame(maxWidth: .infinity, alignment: .trailing)
-        .padding(.vertical, 6)
+        .padding(.vertical, 8)
         .contentShape(Rectangle())
     }
 

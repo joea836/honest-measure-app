@@ -6,6 +6,8 @@ struct DiagramView: View {
     let diagram: Diagram
     /// Small drawings in lists leave the sizes off.
     var showsTags = true
+    /// What sits behind each size, so a line passing under it does not cut through. Matches whatever the drawing is on.
+    var plate: Color = Theme.surface
 
     var body: some View {
         Canvas { context, size in
@@ -55,9 +57,9 @@ struct DiagramView: View {
                 case .name:
                     text = Text(LocalizedStringKey(tag.text)).font(Theme.label(15)).foregroundColor(Theme.muted)
                 case .given:
-                    text = Text(verbatim: tag.text).font(Theme.label(16)).foregroundColor(Theme.text)
+                    text = Text(verbatim: Theme.tight(tag.text)).font(Theme.label(16)).foregroundColor(Theme.text)
                 case .solved:
-                    text = Text(verbatim: tag.text).font(Theme.label(18)).foregroundColor(Theme.accentInk)
+                    text = Text(verbatim: Theme.tight(tag.text)).font(Theme.label(18)).foregroundColor(Theme.accentInk)
                 }
                 let resolved = context.resolve(text)
                 let measured = resolved.measure(in: CGSize(width: 200, height: 60))
@@ -77,14 +79,13 @@ struct DiagramView: View {
                 // Never let a size run off the edge of the drawing.
                 centre.x = min(max(centre.x, measured.width / 2 + 2), size.width - measured.width / 2 - 2)
                 centre.y = min(max(centre.y, measured.height / 2 + 2), size.height - measured.height / 2 - 2)
-                let plate = CGRect(
+                let behind = CGRect(
                     x: centre.x - measured.width / 2 - 4,
                     y: centre.y - measured.height / 2 - 1,
                     width: measured.width + 8,
                     height: measured.height + 2
                 )
-                // A plate behind the words, so a line passing under them does not cut through.
-                context.fill(Path(roundedRect: plate, cornerRadius: 4), with: .color(Theme.surface))
+                context.fill(Path(roundedRect: behind, cornerRadius: 4), with: .color(plate))
                 context.draw(resolved, at: centre, anchor: .center)
             }
         }

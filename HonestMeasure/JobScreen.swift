@@ -9,6 +9,7 @@ struct JobScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(Shop.self) private var shop
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("haptics") private var haptics = true
     private var prefs = Prefs()
 
@@ -63,8 +64,16 @@ struct JobScreen: View {
                     if isLocked {
                         sampleNotice
                     }
+                    if let prompt = outcome.prompt {
+                        // What to do next sits right under the drawing, before the boxes it is talking about.
+                        Text(LocalizedStringKey(prompt))
+                            .font(Theme.body(17, .medium))
+                            .foregroundStyle(Theme.text)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("prompt")
+                    }
                     ForEach(working.form.choiceGroups(system: prefs.system)) { group in
-                        choicePicker(group)
+                        choiceBar(group)
                     }
                     VStack(spacing: 8) {
                         ForEach(working.fields) { field in
@@ -85,13 +94,20 @@ struct JobScreen: View {
         }
         .background(Theme.ground.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            if !isLocked, editor.activeField != nil {
-                keypadPanel
-            } else if let notice {
-                UndoBar(offer: notice, onUndo: {})
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 12)
+            let showsKeys = !isLocked && editor.activeField != nil
+            Group {
+                if showsKeys {
+                    // The keys rise from the bottom edge like the phone's own keyboard.
+                    keypadPanel
+                        .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.move(edge: .bottom))
+                } else if let notice {
+                    UndoBar(offer: notice, onUndo: {})
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 12)
+                        .transition(AnyTransition.opacity)
+                }
             }
+            .animation(.easeOut(duration: 0.22), value: showsKeys)
         }
         .navigationTitle(savedName.isEmpty ? Text(LocalizedStringKey(kind.title)) : Text(verbatim: savedName))
         .navigationBarTitleDisplayMode(.inline)
@@ -122,7 +138,7 @@ struct JobScreen: View {
             }
         }
         .sheet(isPresented: $showsUpgrade) {
-            UpgradeSheet()
+            UpgradeSheet(kind: kind.isFree ? .stairs : kind)
                 .appAppearance()
         }
         .alert("Name this job", isPresented: $asksName) {
@@ -173,24 +189,32 @@ struct JobScreen: View {
 
     // MARK: Choices and fields
 
-    private func choicePicker(_ group: JobChoice) -> some View {
-        let selection = Binding<String>(
-            get: { working.form.choice(group.id, default: group.options.first?.id ?? "") },
-            set: { option in
-                if isLocked {
-                    showsUpgrade = true
-                } else {
-                    editor.choose(option, for: group.id)
-                }
-            }
-        )
-        return Picker(LocalizedStringKey(group.label), selection: selection) {
+    /// One row of choices, each a full 44 points tall so it can be hit with a gloved thumb.
+    private func choiceBar(_ group: JobChoice) -> some View {
+        let chosen = working.form.choice(group.id, default: group.options.first?.id ?? "")
+        return HStack(spacing: 6) {
             ForEach(group.options) { option in
-                (option.isWord ? Text(LocalizedStringKey(option.label)) : Text(verbatim: option.label))
-                    .tag(option.id)
+                let isChosen = option.id == chosen
+                Button {
+                    if isLocked {
+                        showsUpgrade = true
+                    } else if !isChosen {
+                        editor.choose(option.id, for: group.id)
+                        taps += 1
+                    }
+                } label: {
+                    ChipLabel(
+                        title: option.isWord ? String(localized: String.LocalizationValue(option.label), locale: locale) : option.label,
+                        isSelected: isChosen
+                    )
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityAddTraits(isChosen ? .isSelected : [])
+                .accessibilityIdentifier("choice-\(group.id)-\(option.id)")
             }
         }
-        .pickerStyle(.segmented)
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Text(LocalizedStringKey(group.label)))
         .accessibilityIdentifier("choice-\(group.id)")
     }
 
@@ -243,13 +267,6 @@ struct JobScreen: View {
 
     @ViewBuilder
     private func answers(_ outcome: JobOutcome) -> some View {
-        if let prompt = outcome.prompt {
-            Text(LocalizedStringKey(prompt))
-                .font(Theme.body(17, .medium))
-                .foregroundStyle(Theme.text)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("prompt")
-        }
         if let hero = outcome.hero {
             VStack(spacing: 0) {
                 answerRow(hero, isHero: true)
@@ -315,7 +332,8 @@ struct JobScreen: View {
                     MeasureText(parts: row.value, size: 26)
                 }
                 if let alternates = row.alternates, !alternates.isEmpty {
-                    Text(verbatim: alternates)
+                    Text(verbatim: Theme.tight(alternates))
+                        .accessibilityLabel(Text(verbatim: alternates))
                         .font(Theme.body(13))
                         .foregroundStyle(Theme.muted)
                         .lineLimit(1)

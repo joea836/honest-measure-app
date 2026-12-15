@@ -261,8 +261,8 @@ extension JobForm {
         for bag in concrete.bags {
             rows.append(AnswerRow(
                 id: "bag-" + bag.bag.id,
-                label: "Bags",
-                value: MeasureParts(pieces: [.number(String(bag.count)), .unit("× " + bag.bag.id)])
+                label: bag.bag.id + " bags",
+                value: MeasureParts(pieces: [.number(String(bag.count))])
             ))
         }
         return JobOutcome(
