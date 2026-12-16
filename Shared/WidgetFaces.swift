@@ -89,6 +89,7 @@ private struct LastAnswer: View {
                 Text("Answers you finish with = show here.")
                     .font(Theme.body(12))
                     .foregroundStyle(Face.muted)
+                    .multilineTextAlignment(.leading)
                     .lineLimit(2)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
