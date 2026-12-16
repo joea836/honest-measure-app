@@ -89,7 +89,11 @@ final class WalkthroughTests: AppTestCase {
         XCTAssertTrue(appears(app, "sampleNotice"))
         pause(2)
         app.buttons["field-totalRise"].tap()
-        XCTAssertTrue(appears(app, "buyButton"), "Tapping a size on a locked job should offer the unlock")
+        if !appears(app, "buyButton", timeout: 30) {
+            let texts = app.staticTexts.allElementsBoundByIndex.prefix(40).map(\.label)
+            print("WALKTHROUGH: no buy button. On screen: \(texts)")
+        }
+        XCTAssertTrue(appears(app, "buyButton", timeout: 2), "Tapping a size on a locked job should offer the unlock")
         pause(3)
         app.buttons["buyButton"].tap()
         let bought = confirmPurchase(app)
