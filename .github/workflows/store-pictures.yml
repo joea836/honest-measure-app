@@ -46,18 +46,18 @@ jobs:
       - name: Upload the screenshots
         run: |
           command -v fastlane >/dev/null || sudo gem install fastlane -N
-          fastlane deliver \
-            --api_key_path "$RUNNER_TEMP/asc_key.json" \
-            --app_identifier uk.co.strawberryworks.honestmeasure \
-            --platform ios \
-            --screenshots_path store/screenshots \
-            --overwrite_screenshots true \
-            --skip_binary_upload true \
-            --skip_metadata true \
-            --skip_app_version_update true \
-            --run_precheck_before_submit false \
-            --submit_for_review false \
-            --force true
+          fastlane run upload_to_app_store \
+            api_key_path:"$RUNNER_TEMP/asc_key.json" \
+            app_identifier:uk.co.strawberryworks.honestmeasure \
+            platform:ios \
+            screenshots_path:store/screenshots \
+            overwrite_screenshots:true \
+            skip_binary_upload:true \
+            skip_metadata:true \
+            skip_app_version_update:true \
+            run_precheck_before_submit:false \
+            submit_for_review:false \
+            force:true
 
       - name: Remove the key file
         if: always()
