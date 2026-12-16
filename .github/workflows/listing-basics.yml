@@ -1,0 +1,38 @@
+name: Listing basics
+
+# Copies the details that are the same for every app from this developer (copyright line and the
+# App Review contact) from the Honest Hours listing to this app's listing in App Store Connect, and
+# can set the support link. The contact details never appear in the log.
+# It never uploads a build and never sends anything for review. Run by hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      support_url:
+        description: Support link to set on this app (leave empty to change nothing)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  copy:
+    name: Copy copyright and review contact
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the details
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+          SOURCE_BUNDLE_ID: uk.co.strawberryworks.honesthours
+          TARGET_APP_ID: '6848043399'
+          SUPPORT_URL: ${{ inputs.support_url }}
+          FALLBACK_COPYRIGHT: 2026 Strawberry Works
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography requests
+          "$RUNNER_TEMP/venv/bin/python" scripts/copy_listing_basics.py
