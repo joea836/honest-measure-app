@@ -39,4 +39,4 @@ in `HonestMeasure/Shop.swift` and must match the one created in App Store Connec
 ## Fonts
 
 The design uses Barlow and Barlow Condensed, from Google Fonts, under the SIL Open Font Licence.
-The font files and the licence (`OFL.txt`, which must ship with them) are in `HonestMeasure/Fonts/`.
+The font files and the licence (`OFL.txt`, which must ship with them) are in `Shared/Fonts/`, which the app and its widget both use.

@@ -10,6 +10,8 @@ enum AppLaunch {
     static let wantsDemo = UserDefaults.standard.bool(forKey: "demo")
     /// "-proUnlocked YES" opens every job, as if the app had been bought.
     static let startsUnlocked = UserDefaults.standard.bool(forKey: "proUnlocked")
+    /// "-previewWidget YES" shows the widgets on a test page instead of the app.
+    static let previewsWidget = UserDefaults.standard.bool(forKey: "previewWidget")
 }
 
 enum AppTab: Hashable {
@@ -46,6 +48,8 @@ struct Prefs: DynamicProperty {
 final class AppModel {
     var calculator = Calculator()
     var tab = AppTab.calculator
+    /// The screens open on the Jobs tab, so a widget link can go straight to a job.
+    var jobsPath: [JobRoute] = []
     private(set) var library: Library
     /// Nil in tests, which keep nothing between runs.
     private let file: URL?
@@ -65,6 +69,41 @@ final class AppModel {
         change(&library)
         if let file {
             try? library.save(to: file)
+        }
+        updateWidget()
+    }
+
+    // MARK: Widget
+
+    /// The newest tape line, written the way this person has chosen to see measures.
+    func widgetSnapshot() -> WidgetSnapshot {
+        let defaults = UserDefaults.standard
+        let system = defaults.string(forKey: "unitSystem").flatMap(UnitSystem.init(rawValue:)) ?? Prefs.regionSystem
+        let precision = FractionPrecision(rawValue: defaults.integer(forKey: "precision")) ?? .sixteenth
+        return WidgetSnapshot(
+            line: library.tape.first,
+            system: system,
+            precision: precision,
+            decimalSeparator: Locale.current.decimalSeparator ?? "."
+        )
+    }
+
+    /// Hands the widget what it shows. Tests keep the real widget out of it.
+    func updateWidget() {
+        guard !AppLaunch.isUITesting else { return }
+        widgetSnapshot().save()
+    }
+
+    /// Follows a link from the widget: to the calculator, or straight into a job.
+    func open(_ url: URL) {
+        switch WidgetLink.target(of: url) {
+        case .calculator:
+            tab = .calculator
+        case .job(let kind):
+            jobsPath = [.new(kind)]
+            tab = .jobs
+        case nil:
+            break
         }
     }
 

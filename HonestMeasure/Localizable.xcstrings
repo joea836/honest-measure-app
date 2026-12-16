@@ -209,6 +209,22 @@
         }
       }
     },
+    "Answers you finish with = show here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los resultados que terminas con = aparecen aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les résultats terminés par = s'affichent ici."
+          }
+        }
+      }
+    },
     "Area": {
       "localizations": {
         "es": {
@@ -317,6 +333,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selon la surface, pertes comprises. Les pièces compliquées en demandent plus."
+          }
+        }
+      }
+    },
+    "CONCRETE": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONCRETO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BÉTON"
           }
         }
       }
@@ -1355,6 +1387,38 @@
         }
       }
     },
+    "LAST ANSWER": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÚLTIMO RESULTADO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DERNIER RÉSULTAT"
+          }
+        }
+      }
+    },
+    "Last answer": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último resultado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier résultat"
+          }
+        }
+      }
+    },
     "Last space": {
       "localizations": {
         "es": {
@@ -1843,6 +1907,22 @@
         }
       }
     },
+    "Open the calculator": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la calculadora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la calculatrice"
+          }
+        }
+      }
+    },
     "Opening": {
       "localizations": {
         "es": {
@@ -2067,6 +2147,22 @@
         }
       }
     },
+    "RAFTER": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CABRIO"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CHEVRON"
+          }
+        }
+      }
+    },
     "Restore purchase": {
       "localizations": {
         "es": {
@@ -2175,6 +2271,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Course"
+          }
+        }
+      }
+    },
+    "STAIRS": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ESCALERAS"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ESCALIERS"
           }
         }
       }
@@ -2607,6 +2719,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marche la plus haute permise"
+          }
+        }
+      }
+    },
+    "Tap to measure": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para medir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez pour mesurer"
           }
         }
       }
@@ -3517,6 +3645,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your sums and jobs stay on this phone. Nothing is collected."
+          }
+        }
+      }
+    },
+    "Your last answer from the tape, with one tap into the calculator or a job.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu último resultado de la cinta, con un toque a la calculadora o a un trabajo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre dernier résultat du ruban, et la calculatrice ou un travail d'un seul geste."
           }
         }
       }

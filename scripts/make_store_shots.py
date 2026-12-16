@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-FONTS = Path(__file__).resolve().parent.parent / "HonestMeasure" / "Fonts"
+FONTS = Path(__file__).resolve().parent.parent / "Shared" / "Fonts"
 SIZE = (1320, 2868)
 NIGHT = (14, 15, 17)
 PAPER = (244, 244, 240)

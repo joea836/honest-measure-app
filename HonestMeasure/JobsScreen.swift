@@ -15,7 +15,8 @@ struct JobsScreen: View {
     var prefs = Prefs()
 
     var body: some View {
-        NavigationStack {
+        @Bindable var model = model
+        NavigationStack(path: $model.jobsPath) {
             List {
                 Section {
                     ForEach(JobKind.allCases) { kind in
