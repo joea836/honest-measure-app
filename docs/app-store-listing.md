@@ -89,7 +89,7 @@ Data collection: none ("Data Not Collected").
 - Product id: `uk.co.strawberryworks.honestmeasure.pro`
 - Reference name: Honest Construction Calculator Pro
 - Display name: Unlock every job
-- Description: Stairs, concrete, spacing and area jobs, saving and sharing. One payment.
+- Description (55 max): Stairs, concrete, spacing and area jobs. One payment.
 - Price: $24.99 (US), Apple's matching price elsewhere
 
 ## Notes for App Review
