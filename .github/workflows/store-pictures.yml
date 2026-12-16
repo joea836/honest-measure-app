@@ -1,0 +1,82 @@
+name: Store pictures
+
+# Sends the App Store pictures in store/ to App Store Connect: the six iPhone screenshots for the
+# product page and the one review screenshot for the one-time unlock. It changes pictures only.
+# It never touches the listing text, never uploads a build and never sends anything for review.
+# Run by hand only (Actions tab, "Run workflow"). Uses the same four secrets as the TestFlight workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: Upload the six product page screenshots
+        type: boolean
+        default: true
+      purchase_shot:
+        description: Upload the unlock's review screenshot
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    name: Product page screenshots
+    if: ${{ inputs.screenshots }}
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write the key file
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          path = os.path.join(os.environ["RUNNER_TEMP"], "asc_key.json")
+          with open(path, "w") as handle:
+              json.dump({"key_id": os.environ["KEY_ID"], "issuer_id": os.environ["ISSUER"],
+                         "key": os.environ["P8"], "in_house": False}, handle)
+          os.chmod(path, 0o600)
+          PY
+
+      - name: Upload the screenshots
+        run: |
+          command -v fastlane >/dev/null || sudo gem install fastlane -N
+          fastlane deliver \
+            --api_key_path "$RUNNER_TEMP/asc_key.json" \
+            --app_identifier uk.co.strawberryworks.honestmeasure \
+            --platform ios \
+            --screenshots_path store/screenshots \
+            --overwrite_screenshots true \
+            --skip_binary_upload true \
+            --skip_metadata true \
+            --skip_app_version_update true \
+            --run_precheck_before_submit false \
+            --submit_for_review false \
+            --force true
+
+      - name: Remove the key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/asc_key.json"
+
+  purchase-shot:
+    name: Unlock review screenshot
+    if: ${{ inputs.purchase_shot }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload the review screenshot
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography requests
+          "$RUNNER_TEMP/venv/bin/python" scripts/upload_purchase_review_shot.py 6848043794 store/purchase-review-screenshot.jpg
