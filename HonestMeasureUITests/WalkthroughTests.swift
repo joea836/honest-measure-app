@@ -61,7 +61,7 @@ final class WalkthroughTests: AppTestCase {
         guard ProcessInfo.processInfo.environment["WALKTHROUGH"] == "1" else {
             throw XCTSkip("Only for the walkthrough video")
         }
-        let app = launch(["-realStore", "YES", "-demo", "YES"])
+        let app = launch(["-demo", "YES"])
         pause(2)
 
         // The calculator: feet, inches and fractions, added like a builder says them.
@@ -96,8 +96,10 @@ final class WalkthroughTests: AppTestCase {
         XCTAssertTrue(appears(app, "buyButton", timeout: 2), "Tapping a size on a locked job should offer the unlock")
         pause(3)
         app.buttons["buyButton"].tap()
-        let bought = confirmPurchase(app)
-        print(bought ? "WALKTHROUGH: bought the unlock through the test App Store" : "WALKTHROUGH: the test purchase did not finish")
+        // The virtual iPhone uses the app's pretend shop: Apple's own pay sheet
+        // only appears on a real phone, so the unlock happens straight away.
+        let bought = !appears(app, "buyButton", timeout: 4) || confirmPurchase(app)
+        print(bought ? "WALKTHROUGH: unlocked through the pretend shop" : "WALKTHROUGH: the unlock did not finish")
         pause(2)
 
         // Unlocked: the stairs job takes real sizes.
