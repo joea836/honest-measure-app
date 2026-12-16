@@ -27,7 +27,7 @@ final class Shop {
     private static let rememberedKey = "ownsPro"
 
     init() {
-        if AppLaunch.isUITesting {
+        if AppLaunch.fakesStore {
             // Tests never talk to the App Store.
             isPro = AppLaunch.startsUnlocked
             price = .ready("$24.99")
@@ -56,7 +56,7 @@ final class Shop {
 
     /// Asks the phone whether this Apple account owns the unlock. Works offline.
     func checkOwnership() async {
-        guard !AppLaunch.isUITesting else { return }
+        guard !AppLaunch.fakesStore else { return }
         var owned = false
         for await result in StoreKit.Transaction.currentEntitlements {
             if case .verified(let transaction) = result,
@@ -69,7 +69,7 @@ final class Shop {
     }
 
     func loadPrice() async {
-        guard !AppLaunch.isUITesting else { return }
+        guard !AppLaunch.fakesStore else { return }
         price = .loading
         do {
             let found = try await Product.products(for: [Self.productID])
@@ -85,7 +85,7 @@ final class Shop {
     }
 
     func buy() async {
-        if AppLaunch.isUITesting {
+        if AppLaunch.fakesStore {
             isPro = true
             return
         }
@@ -116,7 +116,7 @@ final class Shop {
 
     /// For someone who has paid before and is on a new phone, or has reinstalled the app.
     func restore() async {
-        guard !AppLaunch.isUITesting, !isBusy else { return }
+        guard !AppLaunch.fakesStore, !isBusy else { return }
         isBusy = true
         defer { isBusy = false }
         notice = nil

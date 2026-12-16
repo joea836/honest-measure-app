@@ -1,8 +1,8 @@
 name: Screen recording
 
 # Records a video of the real app being used on an iPhone simulator, so nobody needs a phone to
-# show the app working. The UI tests drive the app (calculator, a free job, the unlock, a paid job)
-# while the simulator screen is recorded. The video is saved on the run page under "Artifacts".
+# show the app working. One slow UI test tours the app (calculator, a free job, buying the unlock
+# through Xcode's test App Store, the paid jobs, tape, settings) while the simulator screen is recorded. The video is saved on the run page under "Artifacts".
 # It never uploads a build or touches App Store Connect.
 on:
   workflow_dispatch:
@@ -64,23 +64,20 @@ jobs:
           REC=$!
           sleep 3
           set +e
-          xcodebuild test-without-building \
+          # One slow, unbroken tour (WalkthroughTests), which buys the unlock through Xcode's test App Store.
+          TEST_RUNNER_WALKTHROUGH=1 xcodebuild test-without-building \
             -project HonestMeasure.xcodeproj \
             -scheme HonestMeasure \
             -destination "id=$UDID" \
-            -only-testing:HonestMeasureUITests/CalculatorTests/testAddingFeetAndInches \
-            -only-testing:HonestMeasureUITests/CalculatorTests/testTapeKeepsSumsAndGivesThemBack \
-            -only-testing:HonestMeasureUITests/JobTests/testJobsList \
-            -only-testing:HonestMeasureUITests/JobTests/testRafterFromRunAndPitch \
-            -only-testing:HonestMeasureUITests/JobTests/testLockedJobOffersTheUnlock \
-            -only-testing:HonestMeasureUITests/JobTests/testStairsWithOwnSizes \
-            -only-testing:HonestMeasureUITests/LookTests/testSettings \
-            2>&1 | xcbeautify --renderer github-actions
+            -only-testing:HonestMeasureUITests/WalkthroughTests/testWalkthrough \
+            2>&1 | tee "$RUNNER_TEMP/walkthrough.log" | xcbeautify --renderer github-actions
           RESULT=${PIPESTATUS[0]}
           sleep 2
           kill -INT "$REC"
           wait "$REC"
           ls -la "$RUNNER_TEMP/honest-measure-recording.mp4"
+          echo "--- what happened with the test purchase ---"
+          grep -a "WALKTHROUGH:" "$RUNNER_TEMP/walkthrough.log" | head -5 || true
           exit $RESULT
 
       - name: Save the video

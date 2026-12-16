@@ -1,0 +1,33 @@
+{
+  "identifier" : "4E1B2C7A",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "24.99",
+      "familyShareable" : false,
+      "internalID" : "6848043794",
+      "localizations" : [
+        {
+          "description" : "Stairs, concrete, spacing and area jobs. One payment.",
+          "displayName" : "Unlock every job",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "uk.co.strawberryworks.honestmeasure.pro",
+      "referenceName" : "Honest Construction Calculator Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_storefront" : "USA"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

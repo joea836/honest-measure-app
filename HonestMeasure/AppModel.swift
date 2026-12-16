@@ -10,6 +10,10 @@ enum AppLaunch {
     static let wantsDemo = UserDefaults.standard.bool(forKey: "demo")
     /// "-proUnlocked YES" opens every job, as if the app had been bought.
     static let startsUnlocked = UserDefaults.standard.bool(forKey: "proUnlocked")
+    /// "-realStore YES" lets a test buy through Xcode's test App Store instead of skipping it.
+    static let usesRealStore = UserDefaults.standard.bool(forKey: "realStore")
+    /// Tests skip the App Store unless they ask for the test one.
+    static let fakesStore = isUITesting && !usesRealStore
 }
 
 enum AppTab: Hashable {
