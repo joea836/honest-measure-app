@@ -1,0 +1,32 @@
+name: Recording file
+# Copies a finished screen recording from a run's artifact onto the ci-recording branch,
+# so it can be fetched with plain git.
+on:
+  push:
+    branches: ['claude/recording-file']
+    paths:
+      - '.github/workflows/recording-file.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: '49920431076'
+    steps:
+      - name: Download the recording
+        run: |
+          mkdir out && cd out
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY"
+          find . -type f | head
+      - name: Push it to ci-recording
+        run: |
+          cd out
+          f=$(find . -name '*.mp4' | head -1)
+          mkdir ../pub && cp "$f" ../pub/walkthrough.mp4 && cd ../pub
+          git init -q -b ci-recording
+          git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add walkthrough.mp4 && git commit -qm "Recording from run $RUN_ID"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-recording
