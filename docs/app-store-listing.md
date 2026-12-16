@@ -62,6 +62,14 @@ Stair and baluster rules differ from place to place. Honest Construction Calcula
 
 https://github.com/joea836/honest-measure-app/blob/main/docs/privacy.md
 
+## Support URL
+
+https://github.com/joea836/honest-measure-app/blob/main/docs/support.md
+
+## Copyright
+
+2026 Strawberry Works Limited (the same line as Honest Hours)
+
 ## Screenshots
 
 Built by `python3 scripts/make_store_shots.py <screenshots folder> <output folder>` from the App
