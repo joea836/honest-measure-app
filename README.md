@@ -36,6 +36,13 @@ One non-consumable in-app purchase unlocks the paid jobs, saving and sharing. It
 in `HonestMeasure/Shop.swift` and must match the one created in App Store Connect:
 `uk.co.strawberryworks.honestmeasure.pro`.
 
+## Translations
+
+Edit the English keys, Spanish and French translations, and British English overrides in
+`scripts/make_strings.py`. Run `python3 scripts/make_strings.py` from the repository root
+to regenerate `Shared/Localizable.xcstrings`. Both the app and widget targets include the
+`Shared` folder, so Xcode bundles these translations with each target.
+
 ## Fonts
 
 The design uses Barlow and Barlow Condensed, from Google Fonts, under the SIL Open Font Licence.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes HonestMeasure/Localizable.xcstrings (and the widget's copy) from the table below.
+"""Writes Shared/Localizable.xcstrings for the app and widget from the table below.
 
 The app's English text doubles as the key. Each row is: English, Spanish, French.
 Run from the repository root:  python3 scripts/make_strings.py
@@ -318,11 +318,9 @@ def main():
             places["en-GB"] = {"stringUnit": {"state": "translated", "value": BRITISH[english]}}
         strings[english] = {"localizations": places}
     catalog = {"sourceLanguage": "en", "strings": dict(sorted(strings.items())), "version": "1.0"}
-    # The widget is a separate program on the phone, so it carries its own copy of the same text.
-    for path in ("HonestMeasure/Localizable.xcstrings", "HonestMeasureWidget/Localizable.xcstrings"):
-        with open(path, "w", encoding="utf-8") as out:
-            json.dump(catalog, out, ensure_ascii=False, indent=2)
-            out.write("\n")
+    with open("Shared/Localizable.xcstrings", "w", encoding="utf-8") as out:
+        json.dump(catalog, out, ensure_ascii=False, indent=2)
+        out.write("\n")
     print(f"{len(strings)} pieces of text written.")
     if missing:
         print("Text in the code with no translation yet:")
