@@ -36,10 +36,6 @@ enum Theme {
     /// Ink on a yellow fill: near-black at night and by day.
     static let onAccent = Color(uiColor: night)
     static let accentInk = Color(uiColor: accentInkUI)
-    /// Outline of secondary buttons.
-    static let ring = Color(uiColor: pair(dark: shade(244, 244, 240, 0.4), light: shade(14, 15, 17, 0.4)))
-    /// A hairline round pale things (a yellow dot) so they do not vanish on the light ground.
-    static let dotEdge = Color(uiColor: pair(dark: .clear, light: shade(14, 15, 17, 0.28)))
     static let shadow = Color(uiColor: pair(dark: shade(0, 0, 0, 0.45), light: shade(14, 15, 17, 0.14)))
 
     /// True once the Barlow font files are in the app. Until then Apple's own condensed font stands in.
